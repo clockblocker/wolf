@@ -30,35 +30,19 @@ FetchContent_Declare(
         tomlplusplus
         GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
         GIT_TAG v3.4.0
-        OVERRIDE_FIND_PACKAGE
 )
 FetchContent_MakeAvailable(tomlplusplus)
-
-# A nice little trick to disable warnings for external dependencies
-# see: https://stackoverflow.com/a/76128930
-get_directory_property(old_dir_compile_options COMPILE_OPTIONS)
-add_compile_options(-w)
 
 # Serialization
 FetchContent_Declare(
         reflect-cpp
-        GIT_REPOSITORY https://github.com/getml/reflect-cpp
-        GIT_TAG v0.21.0
+        GIT_REPOSITORY https://github.com/clockblocker/reflect-cpp.git
+        GIT_TAG upstream-queue-for-build-cmake
 )
-set(REFLECTCPP_USE_VCPKG OFF)
-
-set(REFLECTCPP_BSON OFF)
-set(REFLECTCPP_CBOR OFF)
-set(REFLECTCPP_FLEXBUFFERS OFF)
-set(REFLECTCPP_MSGPACK OFF)
 set(REFLECTCPP_TOML ON)
-set(REFLECTCPP_XML OFF)
-set(REFLECTCPP_YAML OFF)
 
 FetchContent_MakeAvailable(reflect-cpp)
 target_link_libraries(wolf_runner PUBLIC reflectcpp)
-# Restore warnings
-set_directory_properties(PROPERTIES COMPILE_OPTIONS "${old_dir_compile_options}")
 
 
 # HTTP server library

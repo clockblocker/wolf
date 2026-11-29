@@ -19,6 +19,7 @@ if (NOT Boost_FOUND)
     FetchContent_Declare(
             Boost
             URL "https://github.com/boostorg/boost/releases/download/boost-${BOOST_VERSION}/boost-${BOOST_VERSION}-cmake.tar.xz"
+            PATCH_COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_LIST_DIR}/PatchBoostLocale.cmake"
     )
     FetchContent_MakeAvailable(Boost)
 
